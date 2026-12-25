@@ -47,4 +47,23 @@ export function buildGwanghwamun(builder, ox = 0, oz = 0) {
   }
   at(-6, 10, 0, P.gold); // 양 끝 장식
   at(6, 10, 0, P.gold);
+
+  // ── 디테일 보강(단청 띠·격자 창호·기와 무늬) ──
+  // 하층 측면 창호 — 서/동 면(x=±6) 격자+유리(y 1..2, 단청 띠 아래)
+  box(-6, -6, 1, 2, -1, -1, P.lattice); box(-6, -6, 1, 2, 0, 0, P.glass); box(-6, -6, 1, 2, 1, 1, P.lattice);
+  box(6, 6, 1, 2, -1, -1, P.lattice); box(6, 6, 1, 2, 0, 0, P.glass); box(6, 6, 1, 2, 1, 1, P.lattice);
+  // 상층 측면 창호 — 서/동 면(x=±5) 격자+유리(y 5..6, 단청 띠 아래)
+  box(-5, -5, 5, 6, -1, -1, P.lattice); box(-5, -5, 5, 6, 0, 0, P.glass); box(-5, -5, 5, 6, 1, 1, P.lattice);
+  box(5, 5, 5, 6, -1, -1, P.lattice); box(5, 5, 5, 6, 0, 0, P.glass); box(5, 5, 5, 6, 1, 1, P.lattice);
+  // 단청 띠 — 하층 벽 상단(파랑, y=3)·상층 벽 상단(초록, y=7)
+  box(-6, -2, 3, 3, 2, 2, P.dancheongBlue); box(2, 6, 3, 3, 2, 2, P.dancheongBlue);    // 하층 전면
+  box(-6, -2, 3, 3, -2, -2, P.dancheongBlue); box(2, 6, 3, 3, -2, -2, P.dancheongBlue); // 하층 후면
+  box(-6, -6, 3, 3, -1, 1, P.dancheongBlue); box(6, 6, 3, 3, -1, 1, P.dancheongBlue);   // 하층 측면
+  box(-5, 5, 7, 7, 2, 2, P.dancheongGreen); box(-5, 5, 7, 7, -2, -2, P.dancheongGreen); // 상층 전면·후면
+  box(-5, -5, 7, 7, -1, 1, P.dancheongGreen); box(5, 5, 7, 7, -1, 1, P.dancheongGreen); // 상층 측면
+  // 1단 처마 기와 무늬 — 전후 끝 줄 교대(파랑/회청)
+  for (let x = -7; x <= 7; x++) {
+    at(x, 8, 4, x % 2 === 0 ? P.roof : P.roofDark);
+    at(x, 8, -4, x % 2 === 0 ? P.roof : P.roofDark);
+  }
 }

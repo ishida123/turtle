@@ -16,6 +16,12 @@ export const PALETTE = {
   ridge: 0x2c343d,     // 주 마루
   gold: 0xc9a227,      // 양 끝 장식
   ground: 0x6b7f5a,    // 잔디
+  water: 0x2e6fa3,     // 연못 물(파랑) — 경회루 정체성 요소
+  dancheongGreen: 0x3f7a4e, // 단청 초록(처마 아래·벽 상단 띠)
+  dancheongBlue: 0x35588c,  // 단청 파랑
+  dancheongWhite: 0xe8e2d0, // 단청 흰
+  glass: 0xd8d2b8,     // 창호 유리(크림)
+  lattice: 0x3d2f1e,   // 창호 격자 틀(어두운 갈색)
 };
 
 export class VoxelBuilder {

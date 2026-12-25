@@ -5,6 +5,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { VoxelBuilder, buildInstancedMeshes } from './voxel.js';
 import { buildGeunjeongjeon } from './geunjeongjeon.js';
 import { buildGwanghwamun } from './gwanghwamun.js';
+import { buildGyeonghoeru } from './gyeonghoeru.js';
+import { buildHunjeongjeon } from './hunjeongjeon.js';
 import { buildWalls } from './walls.js';
 
 const canvas = document.getElementById('scene');
@@ -29,9 +31,11 @@ sun.shadow.camera.top = 80;
 sun.shadow.camera.bottom = -80;
 scene.add(sun);
 
-// 복셀 조립 — 근정전(0,-10), 광화문(0,20), 담장·돌길·지면
+// 복셀 조립 — 근정전(0,-10), 훈정전(0,-26 내궁 북측), 경회루(21,-8 동측 내궁), 광화문(0,20), 담장·돌길·지면
 const builder = new VoxelBuilder();
 buildGeunjeongjeon(builder, 0, -10);
+buildHunjeongjeon(builder, 0, -26);
+buildGyeonghoeru(builder, 21, -8);
 buildGwanghwamun(builder, 0, 20);
 buildWalls(builder);
 const meshes = buildInstancedMeshes(scene, builder.voxels);

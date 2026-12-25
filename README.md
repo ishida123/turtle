@@ -1,6 +1,6 @@
-# 복셀 경복궁 3D 뷰어 (src/turtle)
+# 복셀 경복궁 3D 뷰어
 
-Three.js 기반 정적 웹앱. 경복궁(근정전·광화문·담장·돌길)을 축정렬 큐브(복셀)만으로
+Three.js 기반 정적 웹앱. 경복궁(근정전·광화문·경회루·훈정전·담장·돌길)을 축정렬 큐브(복셀)만으로
 프로시저럴 생성해 렌더링한다. 빌드 단계 없음.
 
 ## 실행 방법
@@ -21,7 +21,7 @@ Three.js 기반 정적 웹앱. 경복궁(근정전·광화문·담장·돌길)�
 
 ## 파일 구조
 
-    src/turtle/
+    (저장소 루트)
       index.html          # 엔트리 — pinned import map(three@0.180.0) + canvas
       README.md           # 이 문서
       js/
@@ -29,6 +29,8 @@ Three.js 기반 정적 웹앱. 경복궁(근정전·광화문·담장·돌길)�
         voxel.js          # VoxelBuilder(복셀 수집) + 색상별 InstancedMesh 생성
         geunjeongjeon.js  # buildGeunjeongjeon() — 근정전(2단 기단·계단·쌍문·겹처마)
         gwanghwamun.js    # buildGwanghwamun() — 광화문(2층 누각)
+        gyeonghoeru.js    # buildGyeonghoeru() — 경회루(2층 누각·정사각 연못)
+        hunjeongjeon.js   # buildHunjeongjeon() — 훈정전(내궁 전각)
         walls.js          # buildWalls() — 경계 담장 순환 + 돌길 + 지면
 
 ## QA 참고
